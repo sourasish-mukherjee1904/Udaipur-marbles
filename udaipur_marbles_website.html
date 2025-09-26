@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Udaipur Marbles - Exquisite Marble Collection | Purulia, West Bengal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #8B4513, #D2691E);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #8B4513;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #8B4513, #D2691E);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.8), rgba(210, 105, 30, 0.8)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="marble" patternUnits="userSpaceOnUse" width="100" height="100"><rect width="100" height="100" fill="%23f8f8f8"/><path d="M20 10 Q40 30 60 10 T100 10" stroke="%23ddd" stroke-width="2" fill="none" opacity="0.5"/><path d="M0 50 Q20 70 40 50 T80 50" stroke="%23ccc" stroke-width="1" fill="none" opacity="0.3"/></pattern></defs><rect width="100%" height="100%" fill="url(%23marble)"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: slideInLeft 1s ease-out 0.5s both;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: slideInRight 1s ease-out 0.7s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #8B4513, #D2691E);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(139, 69, 19, 0.4);
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-circle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: -0.5s;
+        }
+
+        .floating-circle:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            right: 15%;
+            animation-delay: -2s;
+        }
+
+        .floating-circle:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: -3.5s;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: #8B4513;
+            position: relative;
+        }
+
+        .about-text h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(45deg, #8B4513, #D2691E);
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .about-image:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        /* Collection Section */
+        .collection {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: #8B4513;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(45deg, #8B4513, #D2691E);
+        }
+
+        .marble-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .marble-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .marble-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .marble-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .marble-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .marble-info {
+            padding: 1.5rem;
+        }
+
+        .marble-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #8B4513;
+        }
+
+        .marble-info p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #8B4513;
+            box-shadow: 0 15px 30px rgba(139, 69, 19, 0.1);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #8B4513;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            color: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .contact-info h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .contact-details {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: #FFD700;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .marble-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">Udaipur Marbles</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#collection">Collection</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="floating-elements">
+            <div class="floating-circle"></div>
+            <div class="floating-circle"></div>
+            <div class="floating-circle"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Exquisite Marbles</h1>
+            <p>Discover the finest collection of premium marbles from Purulia, West Bengal</p>
+            <a href="#collection" class="cta-button">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Udaipur Marbles</h2>
+                    <p>Located in the heart of Purulia, West Bengal, Udaipur Marbles has been a trusted name in the marble industry for over two decades. We specialize in sourcing and supplying the finest quality marbles from across India and beyond.</p>
+                    <p>Our commitment to excellence and attention to detail has made us the preferred choice for architects, interior designers, and homeowners who demand nothing but the best. From classic white marbles to exotic colored varieties, we offer an extensive range that caters to every taste and requirement.</p>
+                    <p>Every piece in our collection is carefully selected for its unique beauty, durability, and craftsmanship, ensuring that your project receives the premium quality it deserves.</p>
+                </div>
+                <div class="about-image">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'><defs><linearGradient id='marble-bg' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%23f8f8f8;stop-opacity:1' /><stop offset='25%' style='stop-color:%23e8e8e8;stop-opacity:1' /><stop offset='50%' style='stop-color:%23f0f0f0;stop-opacity:1' /><stop offset='75%' style='stop-color:%23e0e0e0;stop-opacity:1' /><stop offset='100%' style='stop-color:%23d8d8d8;stop-opacity:1' /></linearGradient></defs><rect width='600' height='400' fill='url(%23marble-bg)'/><path d='M50 100 Q150 80 250 100 T450 100 Q500 90 550 100' stroke='%23ccc' stroke-width='3' fill='none' opacity='0.7'/><path d='M0 200 Q100 180 200 200 T400 200 Q500 190 600 200' stroke='%23ddd' stroke-width='2' fill='none' opacity='0.5'/><path d='M100 300 Q200 280 300 300 T500 300' stroke='%23bbb' stroke-width='2' fill='none' opacity='0.6'/><circle cx='150' cy='150' r='20' fill='%23f0f0f0' opacity='0.8'/><circle cx='350' cy='250' r='15' fill='%23e8e8e8' opacity='0.7'/><circle cx='450' cy='120' r='25' fill='%23f8f8f8' opacity='0.9'/></svg>" alt="Premium Marble Collection">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section id="collection" class="collection">
+        <div class="container">
+            <h2 class="section-title">Our Marble Collection</h2>
+            <div class="marble-grid">
+                <div class="marble-card">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23f8f8f8'/><path d='M0 50 Q100 30 200 50 T400 50' stroke='%23ddd' stroke-width='2' fill='none'/><path d='M0 150 Q150 120 300 150 T400 150' stroke='%23ccc' stroke-width='3' fill='none'/><path d='M50 250 Q150 220 250 250 T400 250' stroke='%23bbb' stroke-width='2' fill='none'/></svg>" alt="Carrara White Marble">
+                    <div class="marble-info">
+                        <h3>Carrara White</h3>
+                        <p>Classic Italian marble with subtle gray veining. Perfect for countertops, flooring, and wall cladding.</p>
+                    </div>
+                </div>
+                <div class="marble-card">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='%232c2c2c'/><path d='M0 70 Q120 50 240 70 T400 70' stroke='%23555' stroke-width='2' fill='none'/><path d='M0 180 Q180 150 360 180 T400 180' stroke='%23666' stroke-width='3' fill='none'/><path d='M80 280 Q180 250 280 280 T400 280' stroke='%23444' stroke-width='2' fill='none'/></svg>" alt="Nero Marquina Black Marble">
+                    <div class="marble-info">
+                        <h3>Nero Marquina</h3>
+                        <p>Elegant black marble with distinctive white veining. Ideal for luxury interiors and statement pieces.</p>
+                    </div>
+                </div>
+                <div class="marble-card">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23e8d5b7'/><path d='M0 80 Q100 60 200 80 T400 80' stroke='%23d4b896' stroke-width='2' fill='none'/><path d='M0 160 Q150 130 300 160 T400 160' stroke='%23c9a876' stroke-width='3' fill='none'/><path d='M60 240 Q160 210 260 240 T400 240' stroke='%23b8956e' stroke-width='2' fill='none'/></svg>" alt="Crema Marfil Marble">
+                    <div class="marble-info">
+                        <h3>Crema Marfil</h3>
+                        <p>Warm beige marble with cream undertones. Versatile choice for both traditional and contemporary designs.</p>
+                    </div>
+                </div>
+                <div class="marble-card">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23f4e4bc'/><path d='M0 60 Q80 40 160 60 T400 60' stroke='%23e6d4a8' stroke-width='2' fill='none'/><path d='M0 140 Q120 110 240 140 T400 140' stroke='%23d9c394' stroke-width='3' fill='none'/><path d='M40 220 Q140 190 240 220 T400 220' stroke='%23ccb380' stroke-width='2' fill='none'/></svg>" alt="Botticino Marble">
+                    <div class="marble-info">
+                        <h3>Botticino</h3>
+                        <p>Light beige marble with golden undertones. Perfect for creating warm and inviting spaces.</p>
+                    </div>
+                </div>
+                <div class="marble-card">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23d4a574'/><path d='M0 90 Q90 70 180 90 T400 90' stroke='%23c8956a' stroke-width='2' fill='none'/><path d='M0 170 Q170 140 340 170 T400 170' stroke='%23bc8560' stroke-width='3' fill='none'/><path d='M70 250 Q170 220 270 250 T400 250' stroke='%23b07556' stroke-width='2' fill='none'/></svg>" alt="Emperador Marble">
+                    <div class="marble-info">
+                        <h3>Emperador</h3>
+                        <p>Rich brown marble with intricate veining patterns. Adds warmth and sophistication to any space.</p>
+                    </div>
+                </div>
+                <div class="marble-card">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23a64d4d'/><path d='M0 100 Q100 80 200 100 T400 100' stroke='%23954545' stroke-width='2' fill='none'/><path d='M0 180 Q180 150 360 180 T400 180' stroke='%238a3e3e' stroke-width='3' fill='none'/><path d='M80 260 Q180 230 280 260 T400 260' stroke='%237f3737' stroke-width='2' fill='none'/></svg>" alt="Rosso Levanto Marble">
+                    <div class="marble-info">
+                        <h3>Rosso Levanto</h3>
+                        <p>Stunning red marble with dramatic veining. Makes a bold statement in luxury applications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏗️</div>
+                    <h3>Custom Cutting</h3>
+                    <p>Precision cutting and shaping to your exact specifications using state-of-the-art equipment.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚚</div>
+                    <h3>Safe Delivery</h3>
+                    <p>Secure packaging and reliable delivery across West Bengal and neighboring states.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Installation</h3>
+                    <p>Professional installation services by experienced craftsmen for perfect results.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💎</div>
+                    <h3>Polishing</h3>
+                    <p>Expert polishing and finishing services to enhance the natural beauty of your marble.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Design Consultation</h3>
+                    <p>Expert guidance on marble selection and design to bring your vision to life.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Quality Assurance</h3>
+                    <p>Rigorous quality checks and certification to ensure premium standards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Get In Touch</h2>
+                    <p>Ready to transform your space with our exquisite marble collection? Contact us today for a personalized consultation and quote.</p>
+                    <p>We're here to help you choose the perfect marble for your project and provide expert guidance throughout the process.</p>
+                </div>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i>📍</i>
+                        <span>Purulia, West Bengal, India</span>
+                    </div>
+                    <div class="contact-item">
+                        <i>📞</i>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    <div class="contact-item">
+                        <i>✉️</i>
+                        <span>info@udaipurmarbles.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i>🕒</i>
+                        <span>Mon-Sat: 9:00 AM - 6:00 PM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Udaipur Marbles. All rights reserved. | Crafting Excellence in Stone</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 30px rgba(0, 0, 0, 0.15)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = '0 2px 30px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.marble-card, .service-card, .about-text, .about-section, .cta-button');
